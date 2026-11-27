@@ -1,0 +1,1476 @@
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100%;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #111923 0%,
+            #06090d 55%,
+            #030507 100%
+        );
+
+    color: #ffffff;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+
+body {
+    overflow-x: hidden;
+}
+
+
+.app {
+    width: 100%;
+    max-width: 1800px;
+
+    margin: auto;
+
+    padding: 22px;
+}
+
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        auto
+        1fr;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px 24px;
+
+    margin-bottom: 20px;
+
+    background:
+        rgba(
+            9,
+            13,
+            18,
+            0.92
+        );
+
+    border:
+        1px solid #202a36;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 15px 50px
+        rgba(0,0,0,0.35);
+}
+
+
+.brand-title {
+
+    font-family: monospace;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.brand-subtitle {
+
+    margin-top: 5px;
+
+    color: #657382;
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+
+.header-center {
+
+    text-align: center;
+}
+
+
+.system-mode {
+
+    padding: 8px 16px;
+
+    border:
+        1px solid #344252;
+
+    border-radius: 5px;
+
+    color: #aab5c0;
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+
+.header-right {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 22px;
+}
+
+
+
+/* =====================================================
+   CONNECTION
+===================================================== */
+
+.connection {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+
+.status-dot {
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #59636e;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(255,255,255,0.04);
+}
+
+
+.status-dot.connected {
+
+    background: #00ff88;
+
+    box-shadow:
+        0 0 12px
+        rgba(0,255,136,0.8);
+}
+
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.calibrate-button {
+
+    padding:
+        11px 20px;
+
+    background:
+        transparent;
+
+    color: white;
+
+    border:
+        1px solid #536273;
+
+    border-radius: 5px;
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        0.2s ease;
+}
+
+
+.calibrate-button:hover {
+
+    background: #18212b;
+
+    border-color:
+        #aab5c0;
+}
+
+
+.calibrate-button:active {
+
+    transform:
+        scale(0.96);
+}
+
+
+.calibrate-button.calibrating {
+
+    border-color:
+        #ffffff;
+
+    background:
+        #202a36;
+
+    cursor: wait;
+}
+
+
+.calibrate-button.success {
+
+    border-color:
+        #00ff88;
+
+    color:
+        #00ff88;
+}
+
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+.dashboard {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(0, 1fr)
+        );
+
+    gap: 18px;
+}
+
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.card {
+
+    position: relative;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16,22,29,0.96),
+            rgba(7,10,14,0.96)
+        );
+
+    border:
+        1px solid #202a36;
+
+    border-radius: 9px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 12px 35px
+        rgba(0,0,0,0.22);
+}
+
+
+.section-title {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 15px;
+
+    color: #788695;
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+}
+
+
+.section-indicator {
+
+    color: #00ff88;
+
+    font-size: 9px;
+}
+
+
+
+/* =====================================================
+   FPV HUD
+===================================================== */
+
+.fpv-hud-card {
+
+    grid-column: 1 / -1;
+
+    padding-bottom: 18px;
+}
+
+
+.fpv-hud {
+
+    width: 100%;
+
+    height: 600px;
+
+    background:
+        #030507;
+
+    border-radius: 7px;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+
+.horizon-wrapper {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+}
+
+
+#horizonCanvas {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+}
+
+
+
+/* =====================================================
+   HUD TOP
+===================================================== */
+
+.hud-top {
+
+    position: absolute;
+
+    top: 18px;
+
+    left: 25px;
+    right: 25px;
+
+    z-index: 20;
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    pointer-events: none;
+}
+
+
+.hud-label,
+.hud-heading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 120px;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.5
+        );
+
+    font-family: monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+}
+
+
+.hud-label strong,
+.hud-heading strong {
+
+    color: white;
+
+    font-size: 15px;
+
+    letter-spacing: 1px;
+}
+
+
+.hud-heading {
+
+    text-align: center;
+
+    align-items: center;
+}
+
+
+.hud-label.right {
+
+    text-align: right;
+
+    align-items: flex-end;
+}
+
+
+
+/* =====================================================
+   HEADING TAPE
+===================================================== */
+
+.heading-tape {
+
+    position: absolute;
+
+    top: 72px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 420px;
+
+    height: 42px;
+
+    z-index: 20;
+
+    overflow: hidden;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,0.35);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.2);
+
+    pointer-events: none;
+}
+
+
+.heading-item {
+
+    position: absolute;
+
+    top: 6px;
+
+    width: 40px;
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.7
+        );
+
+    font-family: monospace;
+
+    font-size: 10px;
+}
+
+
+.heading-item::before {
+
+    content: "";
+
+    display: block;
+
+    width: 1px;
+
+    height: 7px;
+
+    margin:
+        0 auto 3px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.7
+        );
+}
+
+
+.heading-center-marker {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 0;
+
+    width: 2px;
+
+    height: 12px;
+
+    background: white;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 2;
+}
+
+
+
+/* =====================================================
+   RETICLE
+===================================================== */
+
+.flight-reticle {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 150px;
+    height: 40px;
+
+    transform:
+        translate(-50%,-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 15;
+
+    pointer-events: none;
+}
+
+
+.reticle-left,
+.reticle-right {
+
+    width: 55px;
+
+    height: 2px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.9
+        );
+}
+
+
+.reticle-left {
+
+    margin-right: 15px;
+}
+
+
+.reticle-right {
+
+    margin-left: 15px;
+}
+
+
+.reticle-center {
+
+    width: 18px;
+    height: 18px;
+
+    border:
+        2px solid white;
+
+    border-radius: 50%;
+
+    position: relative;
+}
+
+
+.reticle-center::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 2px;
+    height: 28px;
+
+    left: 6px;
+    top: -7px;
+
+    background: white;
+}
+
+
+.reticle-center::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 28px;
+    height: 2px;
+
+    left: -7px;
+    top: 6px;
+
+    background: white;
+}
+
+
+.reticle-center span {
+
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    left: 5px;
+    top: 5px;
+
+    border-radius: 50%;
+
+    background: white;
+}
+
+
+
+/* =====================================================
+   HUD SIDE DATA
+===================================================== */
+
+.hud-side {
+
+    position: absolute;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    z-index: 20;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 24px;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.5
+        );
+
+    font-family: monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    pointer-events: none;
+}
+
+
+.hud-side strong {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: white;
+
+    font-size: 18px;
+}
+
+
+.left-side {
+
+    left: 25px;
+}
+
+
+.right-side {
+
+    right: 25px;
+
+    text-align: right;
+}
+
+
+
+/* =====================================================
+   ROLL SCALE
+===================================================== */
+
+.roll-scale {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 124px;
+
+    transform:
+        translateX(-50%);
+
+    width: 270px;
+
+    height: 45px;
+
+    z-index: 20;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,0.4);
+
+    pointer-events: none;
+}
+
+
+.roll-scale::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 0;
+
+    width: 2px;
+
+    height: 10px;
+
+    transform:
+        translateX(-50%);
+
+    background: white;
+}
+
+
+.roll-tick {
+
+    position: absolute;
+
+    top: 9px;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.65
+        );
+
+    font-family: monospace;
+
+    font-size: 8px;
+}
+
+
+.tick-1 {
+    left: 4px;
+}
+
+
+.tick-2 {
+    left: 24%;
+}
+
+
+.tick-3 {
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+}
+
+
+.tick-4 {
+    right: 24%;
+}
+
+
+.tick-5 {
+    right: 4px;
+}
+
+
+.roll-pointer {
+
+    position: absolute;
+
+    top: -4px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    color: white;
+
+    font-size: 15px;
+
+    transition:
+        transform 0.08s linear;
+}
+
+
+.roll-value {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 173px;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 20;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.7
+        );
+
+    font-family: monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+
+/* =====================================================
+   HUD BOTTOM
+===================================================== */
+
+.hud-bottom {
+
+    position: absolute;
+
+    left: 25px;
+    right: 25px;
+    bottom: 18px;
+
+    z-index: 20;
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    padding-top: 12px;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,0.18);
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.5
+        );
+
+    font-family: monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    pointer-events: none;
+}
+
+
+.hud-bottom strong {
+
+    margin-left: 5px;
+
+    color: white;
+
+    font-size: 12px;
+}
+
+
+
+/* =====================================================
+   WARNING
+===================================================== */
+
+.hud-warning {
+
+    position: absolute;
+
+    bottom: 58px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 30;
+
+    padding:
+        5px 12px;
+
+    border:
+        1px solid
+        rgba(
+            0,
+            255,
+            136,
+            0.3
+        );
+
+    color:
+        #00ff88;
+
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            0.35
+        );
+
+    font-family: monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    pointer-events: none;
+}
+
+
+.hud-warning.warning {
+
+    color: #ffcc00;
+
+    border-color:
+        rgba(
+            255,
+            204,
+            0,
+            0.5
+        );
+}
+
+
+.hud-warning.danger {
+
+    color: #ff4040;
+
+    border-color:
+        rgba(
+            255,
+            64,
+            64,
+            0.6
+        );
+}
+
+
+
+/* =====================================================
+   VIGNETTE
+===================================================== */
+
+.fpv-hud::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 42%,
+            rgba(0,0,0,0.65) 100%
+        );
+
+    z-index: 10;
+}
+
+
+
+/* =====================================================
+   3D DRONE
+===================================================== */
+
+.drone-card {
+
+    grid-column: 1 / -1;
+
+    min-height: 520px;
+}
+
+
+#droneContainer {
+
+    width: 100%;
+
+    height: 440px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    border-radius: 7px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #18222d 0%,
+            #0a0e13 70%
+        );
+}
+
+
+#droneContainer canvas {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+}
+
+
+
+/* =====================================================
+   ATTITUDE
+===================================================== */
+
+.attitude-card {
+
+    min-height: 240px;
+}
+
+
+.attitude-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content:
+        space-between;
+
+    padding:
+        16px 0;
+
+    border-bottom:
+        1px solid #202a36;
+}
+
+
+.attitude-row:last-child {
+
+    border-bottom: none;
+}
+
+
+.attitude-row span {
+
+    color: #8995a3;
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+
+.attitude-row strong {
+
+    color: white;
+
+    font-family: monospace;
+
+    font-size: 25px;
+}
+
+
+
+/* =====================================================
+   SENSOR
+===================================================== */
+
+.sensor-row {
+
+    display: grid;
+
+    grid-template-columns:
+        35px
+        1fr
+        auto;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding:
+        13px 0;
+
+    border-bottom:
+        1px solid #202a36;
+}
+
+
+.sensor-row:last-child {
+
+    border-bottom: none;
+}
+
+
+.sensor-row span {
+
+    color: #667483;
+
+    font-family: monospace;
+
+    font-weight: bold;
+}
+
+
+.sensor-row strong {
+
+    color: white;
+
+    font-family: monospace;
+
+    font-size: 19px;
+
+    text-align: right;
+}
+
+
+.sensor-row small {
+
+    color: #566372;
+
+    font-family: monospace;
+
+    font-size: 9px;
+}
+
+
+
+/* =====================================================
+   GRAPH
+===================================================== */
+
+.graph-card {
+
+    min-height: 280px;
+
+    position: relative;
+}
+
+
+.graph-card canvas {
+
+    width: 100%;
+
+    height: 200px;
+
+    display: block;
+}
+
+
+.graph-legend {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    margin-top: 5px;
+
+    color: #687684;
+
+    font-family: monospace;
+
+    font-size: 9px;
+}
+
+
+
+/* =====================================================
+   SYSTEM
+===================================================== */
+
+.system-card {
+
+    min-height: 280px;
+}
+
+
+.system-row {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    padding:
+        9px 0;
+
+    border-bottom:
+        1px solid #1b242e;
+}
+
+
+.system-row:last-child {
+
+    border-bottom: none;
+}
+
+
+.system-row span {
+
+    color: #687684;
+
+    font-family: monospace;
+
+    font-size: 10px;
+}
+
+
+.system-row strong {
+
+    color: white;
+
+    font-family: monospace;
+
+    font-size: 12px;
+}
+
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    padding:
+        18px 5px 5px;
+
+    color: #4d5965;
+
+    font-family: monospace;
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+}
+
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (
+    max-width: 1000px
+) {
+
+    .dashboard {
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0,1fr)
+            );
+    }
+
+
+    .header {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .header-center {
+
+        order: 3;
+    }
+
+
+    .header-right {
+
+        justify-content:
+            space-between;
+    }
+
+}
+
+
+@media (
+    max-width: 650px
+) {
+
+    .app {
+
+        padding: 10px;
+    }
+
+
+    .dashboard {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .fpv-hud {
+
+        height: 500px;
+    }
+
+
+    .hud-side {
+
+        display: none;
+    }
+
+
+    .heading-tape {
+
+        width: 280px;
+    }
+
+
+    .roll-scale {
+
+        width: 200px;
+    }
+
+
+    .hud-bottom {
+
+        gap: 10px;
+
+        font-size: 7px;
+    }
+
+
+    .hud-bottom strong {
+
+        font-size: 9px;
+    }
+
+
+    .footer {
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+}

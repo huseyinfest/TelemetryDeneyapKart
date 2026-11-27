@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Drone Telemetry Center
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="brand-title">
+                DRONE TELEMETRY CENTER
+            </div>
+
+            <div class="brand-subtitle">
+                FPV FLIGHT DATA INTERFACE
+            </div>
+
+        </div>
+
+
+        <div class="header-center">
+
+            <div
+                id="systemMode"
+                class="system-mode"
+            >
+                SYSTEM READY
+            </div>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <button
+                id="calibrateButton"
+                class="calibrate-button"
+            >
+                CALIBRATE
+            </button>
+
+
+            <div class="connection">
+
+                <span
+                    id="statusDot"
+                    class="status-dot"
+                ></span>
+
+                <span id="statusText">
+                    DISCONNECTED
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN DASHBOARD
+    ====================================================== -->
+
+    <main class="dashboard">
+
+
+        <!-- =================================================
+             PROFESSIONAL FPV HUD
+        ================================================== -->
+
+        <section class="card fpv-hud-card">
+
+            <div class="section-title">
+
+                <span>
+                    LIVE FLIGHT HUD
+                </span>
+
+                <span class="section-indicator">
+                    ● LIVE
+                </span>
+
+            </div>
+
+
+            <div class="fpv-hud">
+
+                <div class="horizon-wrapper">
+
+                    <canvas
+                        id="horizonCanvas"
+                    ></canvas>
+
+
+                    <!-- TOP -->
+
+                    <div class="hud-top">
+
+                        <div class="hud-label">
+
+                            FLIGHT MODE
+
+                            <strong
+                                id="hudFlightMode"
+                            >
+                                STANDBY
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hud-heading">
+
+                            <span>
+                                HEADING
+                            </span>
+
+                            <strong
+                                id="hudHeading"
+                            >
+                                000°
+                            </strong>
+
+                        </div>
+
+
+                        <div class="hud-label right">
+
+                            LINK
+
+                            <strong
+                                id="hudLinkQuality"
+                            >
+                                100%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- HEADING TAPE -->
+
+                    <div
+                        id="headingTape"
+                        class="heading-tape"
+                    ></div>
+
+
+
+                    <!-- CENTER RETICLE -->
+
+                    <div class="flight-reticle">
+
+                        <div
+                            class="reticle-left"
+                        ></div>
+
+                        <div
+                            class="reticle-center"
+                        >
+                            <span></span>
+                        </div>
+
+                        <div
+                            class="reticle-right"
+                        ></div>
+
+                    </div>
+
+
+
+                    <!-- SIDE DATA -->
+
+                    <div class="hud-side left-side">
+
+                        <div>
+
+                            ROLL
+
+                            <strong id="hudRoll">
+                                0.0°
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            PITCH
+
+                            <strong id="hudPitch">
+                                0.0°
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="hud-side right-side">
+
+                        <div>
+
+                            TEMP
+
+                            <strong id="hudTemp">
+                                0.0°C
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            RATE
+
+                            <strong id="hudUpdateRate">
+                                0 Hz
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ROLL SCALE -->
+
+                    <div class="roll-scale">
+
+                        <span class="roll-tick tick-1">
+                            60
+                        </span>
+
+                        <span class="roll-tick tick-2">
+                            30
+                        </span>
+
+                        <span class="roll-tick tick-3">
+                            0
+                        </span>
+
+                        <span class="roll-tick tick-4">
+                            30
+                        </span>
+
+                        <span class="roll-tick tick-5">
+                            60
+                        </span>
+
+                        <div
+                            class="roll-pointer"
+                            id="rollPointer"
+                        >
+                            ▼
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ROLL TEXT -->
+
+                    <div
+                        class="roll-value"
+                        id="horizonRoll"
+                    >
+                        ROLL 0.0°
+                    </div>
+
+
+
+                    <!-- BOTTOM -->
+
+                    <div class="hud-bottom">
+
+                        <span>
+                            ALT
+                            <strong>--</strong>
+                        </span>
+
+                        <span>
+                            VSPD
+                            <strong>--</strong>
+                        </span>
+
+                        <span>
+                            GPS
+                            <strong>NO FIX</strong>
+                        </span>
+
+                        <span>
+                            SAT
+                            <strong>--</strong>
+                        </span>
+
+                        <span>
+                            FPS
+                            <strong id="hudFPS">
+                                0
+                            </strong>
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- WARNING -->
+
+                    <div
+                        id="hudWarning"
+                        class="hud-warning"
+                    >
+                        SYSTEM NOMINAL
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             3D DRONE
+        ================================================== -->
+
+        <section class="card drone-card">
+
+            <div class="section-title">
+
+                <span>
+                    LIVE 3D AIRFRAME
+                </span>
+
+                <span
+                    id="airframeStatus"
+                    class="section-indicator"
+                >
+                    ONLINE
+                </span>
+
+            </div>
+
+
+            <div id="droneContainer"></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ATTITUDE
+        ================================================== -->
+
+        <section class="card attitude-card">
+
+            <div class="section-title">
+
+                ATTITUDE
+
+            </div>
+
+
+            <div class="attitude-row">
+
+                <span>
+                    ROLL
+                </span>
+
+                <strong>
+                    <span id="roll">
+                        0.00
+                    </span>°
+                </strong>
+
+            </div>
+
+
+            <div class="attitude-row">
+
+                <span>
+                    PITCH
+                </span>
+
+                <strong>
+                    <span id="pitch">
+                        0.00
+                    </span>°
+                </strong>
+
+            </div>
+
+
+            <div class="attitude-row">
+
+                <span>
+                    YAW
+                </span>
+
+                <strong>
+                    <span id="yaw">
+                        0.00
+                    </span>°
+                </strong>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ACCELEROMETER
+        ================================================== -->
+
+        <section class="card">
+
+            <div class="section-title">
+                ACCELEROMETER
+            </div>
+
+
+            <div class="sensor-row">
+
+                <span>X</span>
+
+                <strong id="accX">
+                    0.00
+                </strong>
+
+                <small>
+                    m/s²
+                </small>
+
+            </div>
+
+
+            <div class="sensor-row">
+
+                <span>Y</span>
+
+                <strong id="accY">
+                    0.00
+                </strong>
+
+                <small>
+                    m/s²
+                </small>
+
+            </div>
+
+
+            <div class="sensor-row">
+
+                <span>Z</span>
+
+                <strong id="accZ">
+                    0.00
+                </strong>
+
+                <small>
+                    m/s²
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             GYROSCOPE
+        ================================================== -->
+
+        <section class="card">
+
+            <div class="section-title">
+                GYROSCOPE
+            </div>
+
+
+            <div class="sensor-row">
+
+                <span>X</span>
+
+                <strong id="gyroX">
+                    0.00
+                </strong>
+
+                <small>
+                    rad/s
+                </small>
+
+            </div>
+
+
+            <div class="sensor-row">
+
+                <span>Y</span>
+
+                <strong id="gyroY">
+                    0.00
+                </strong>
+
+                <small>
+                    rad/s
+                </small>
+
+            </div>
+
+
+            <div class="sensor-row">
+
+                <span>Z</span>
+
+                <strong id="gyroZ">
+                    0.00
+                </strong>
+
+                <small>
+                    rad/s
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ACCELERATION GRAPH
+        ================================================== -->
+
+        <section class="card graph-card">
+
+            <div class="section-title">
+                ACCELERATION
+            </div>
+
+            <canvas
+                id="sensorGraph"
+            ></canvas>
+
+            <div class="graph-legend">
+
+                <span>
+                    X
+                </span>
+
+                <span>
+                    Y
+                </span>
+
+                <span>
+                    Z
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SYSTEM GRAPH
+        ================================================== -->
+
+        <section class="card graph-card">
+
+            <div class="section-title">
+                ATTITUDE TELEMETRY
+            </div>
+
+            <canvas
+                id="attitudeGraph"
+            ></canvas>
+
+            <div class="graph-legend">
+
+                <span>
+                    ROLL
+                </span>
+
+                <span>
+                    PITCH
+                </span>
+
+                <span>
+                    YAW
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SYSTEM STATUS
+        ================================================== -->
+
+        <section class="card system-card">
+
+            <div class="section-title">
+                SYSTEM STATUS
+            </div>
+
+
+            <div class="system-row">
+
+                <span>
+                    Temperature
+                </span>
+
+                <strong id="temperature">
+                    0.00 °C
+                </strong>
+
+            </div>
+
+
+            <div class="system-row">
+
+                <span>
+                    Packets
+                </span>
+
+                <strong id="packetCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="system-row">
+
+                <span>
+                    Update Rate
+                </span>
+
+                <strong id="updateRate">
+                    0 Hz
+                </strong>
+
+            </div>
+
+
+            <div class="system-row">
+
+                <span>
+                    Link
+                </span>
+
+                <strong id="linkStatus">
+                    LOST
+                </strong>
+
+            </div>
+
+
+            <div class="system-row">
+
+                <span>
+                    Flight Status
+                </span>
+
+                <strong id="flightStatus">
+                    NO LINK
+                </strong>
+
+            </div>
+
+
+            <div class="system-row">
+
+                <span>
+                    Calibration
+                </span>
+
+                <strong id="calibrationState">
+                    READY
+                </strong>
+
+            </div>
+
+
+            <div class="system-row">
+
+                <span>
+                    HUD Rate
+                </span>
+
+                <strong id="hudRate">
+                    0 Hz
+                </strong>
+
+            </div>
+
+
+            <div class="system-row">
+
+                <span>
+                    HUD Packets
+                </span>
+
+                <strong id="hudPackets">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="system-row">
+
+                <span>
+                    HUD Temperature
+                </span>
+
+                <strong id="hudTemperature">
+                    0.0 °C
+                </strong>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="footer">
+
+        <span>
+            DRONE TELEMETRY CENTER
+        </span>
+
+        <span>
+            MPU6050 • DENEYAP • REAL-TIME SOCKET TELEMETRY
+        </span>
+
+        <span>
+            SYSTEM v1.0
+        </span>
+
+    </footer>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     LIBRARIES
+====================================================== -->
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<script src="/app.js"></script>
+
+
+</body>
+
+</html>
