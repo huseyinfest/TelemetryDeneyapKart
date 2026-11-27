@@ -24,7 +24,7 @@ controlCenter/
 - **Python 3.10+** (tested with 3.11)
 - **pip** (comes with Python)
 - A recent web browser (Chrome, Edge, Firefox, etc.)
-- (Optional) The Deneyap IMU connected to a serial port (default `COM9`).
+- The Deneyap IMU connected to a serial port (default `COM9`).
 
 ### Installation
 1. **Open a PowerShell terminal** and navigate to the project root:
@@ -78,26 +78,6 @@ You should see a dashboard showing:
 2. The backend records a short burst of sensor samples, computes the gyro bias and a zero‑reference orientation.
 3. When finished, the UI receives a `calibration_status` event and displays *CALIBRATION STARTED* → *CALIBRATION COMPLETED* messages.
 
-### Preparing the Repository for GitHub
-1. **Initialize a Git repository** (if you haven’t already):
-   ```powershell
-   git init
-   ```
-2. **Add all files and commit**:
-   ```powershell
-   git add .
-   git commit -m "Initial commit – Deneyap Control Center"
-   ```
-3. **Create a remote** (replace `<your-repo-url>` with the URL of your GitHub repo):
-   ```powershell
-   git remote add origin <your-repo-url>
-   ```
-4. **Push to GitHub**:
-   ```powershell
-   git push -u origin master
-   ```
-   *Tip*: create a `main` branch instead of `master` if you prefer the newer convention.
-
 ### Troubleshooting
 | Symptom | Likely Cause | Fix |
 |---------|--------------|-----|
@@ -132,7 +112,7 @@ controlCenter/
 - **Python 3.10+** (3.11 ile test edildi)
 - **pip** (Python ile birlikte gelir)
 - Güncel bir web tarayıcısı (Chrome, Edge, Firefox vb.)
-- (Opsiyonel) Deneyap IMU cihazı, `COM9` portuna bağlanmış.
+- Deneyap IMU cihazı, `COM9` portuna bağlanmış.
 
 ### Kurulum
 1. **PowerShell** açın ve proje klasörüne gidin:
@@ -186,25 +166,6 @@ Aşağıdaki öğeleri görmelisiniz:
 2. Sunucu kısa bir örnekleme periyodu başlatır, gyro ofseti ve sıfır referans yönelimini hesaplar.
 3. İşlem bittikten sonra `calibration_status` mesajı UI'ye gönderilir ve *CALIBRATION STARTED* → *CALIBRATION COMPLETED* mesajları gösterilir.
 
-### GitHub İçin Hazırlık
-1. **Git deposu başlatın** (eğer daha önce yapılmadıysa):
-   ```powershell
-   git init
-   ```
-2. **Tüm dosyaları ekleyip commit yapın**:
-   ```powershell
-   git add .
-   git commit -m "Initial commit – Deneyap Control Center"
-   ```
-3. **Uzak (remote) ekleyin** (`<your-repo-url>` yerine GitHub repo linkinizi koyun):
-   ```powershell
-   git remote add origin <your-repo-url>
-   ```
-4. **GitHub'a gönderin**:
-   ```powershell
-   git push -u origin master
-   ```
-   *İpucu*: Daha modern bir akış için `master` yerine `main` dalı oluşturabilirsiniz.
 
 ### Sorun Giderme
 | Semptom | Olası Sebep | Çözüm |
